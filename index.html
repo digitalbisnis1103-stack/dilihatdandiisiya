@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dilihat Dan Diisi Ya</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<!-- ==================================================
+BACKGROUND
+================================================== -->
+
+<div class="bg-blur bg1"></div>
+
+<div class="bg-blur bg2"></div>
+
+<div id="floating-hearts"></div>
+
+<div class="sparkles"></div>
+
+
+
+<!-- ==================================================
+MUSIC
+================================================== -->
+
+<audio id="bgm" loop>
+
+    <source src="musik.mp4" type="audio/mpeg">
+
+</audio>
+
+
+
+<!-- ==================================================
+PAGE 1
+OPENING
+================================================== -->
+
+<section class="page active" id="page1">
+
+    <div class="welcome">
+
+        <img
+            src="icon1.png"
+            class="lotso lotso-big"
+            alt="Lotso"
+        >
+
+
+        <h1>
+            Hi Sayanggku
+        </h1>
+
+
+        <p>
+            Aku tau akhir-akhir ini aku banyak bikin hati kecil kamu sedih.
+            Aku cuma minta waktu sebentar buat baca ini.
+        </p>
+
+
+        <button id="startBtn">
+            Buka Surat 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+PAGE 2
+ENVELOPE
+================================================== -->
+
+<section class="page" id="page2">
+
+
+    <div class="heart-meter">
+
+        <div class="meter-text">
+
+            <span>
+                Hati Kamu
+            </span>
+
+
+            <span id="meterValue">
+                0%
+            </span>
+
+        </div>
+
+
+        <div class="meter">
+
+            <div
+                class="meter-fill"
+                id="meterFill">
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="envelope-area">
+
+        <img
+            src="envelope.png"
+            alt="Envelope"
+            id="envelope"
+            class="envelope-img"
+        >
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+PAGE 3
+CONFESSION
+================================================== -->
+
+<section class="page" id="page3">
+
+
+    <div class="heart-meter">
+
+        <div class="meter-text">
+
+            <span>
+                Hati Kamu
+            </span>
+
+
+            <span>
+                25%
+            </span>
+
+        </div>
+
+
+        <div class="meter">
+
+            <div class="meter-fill meter25"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <img
+        src="icon2.png"
+        class="lotso"
+        alt="Lotso"
+    >
+
+
+
+    <p>
+        sayangg, hehe
+    </p>
+
+
+    <p>
+        malu rasanya aku yang kadang masih ego ama kamu,
+        malu rasanya aku masih seakan akan tidak ada salah ama kamu,
+        tapi di balik itu...
+        tidak pernah terbesit di pikiran ku untuk melakukan ini semua
+        ama kamu sayang, pure ga sengaja
+    </p>
+
+
+
+    <button class="next">
+        Tap lagi sayang 🤍
+    </button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+PAGE 4
+CONFESSION
+================================================== -->
+
+<section class="page" id="page4">
+
+
+    <div class="heart-meter">
+
+        <div class="meter-text">
+
+            <span>
+                Hati Kamu
+            </span>
+
+
+            <span>
+                50%
+            </span>
+
+        </div>
+
+
+        <div class="meter">
+
+            <div class="meter-fill meter50"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <img
+        src="icon3.png"
+        class="lotso"
+        alt="Lotso"
+    >
+
+
+
+    <p>
+        aku tau kata maaf yang beribu kali aku lontarkan
+        dari mulutku sendiri tidak langsung menghilangkan
+        rasa kecewanya kamu..
+    </p>
+
+
+    <p>
+        satu hal yang harus kamu tauu,
+        aku benar benar ingin berubah atas apa yang
+        sudah aku lakukan ama kamu
+    </p>
+
+
+
+    <button class="next">
+        Semangat sayang tap nya 🤍
+    </button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+PAGE 5
+LETTER
+================================================== -->
+
+<section class="page" id="page5">
+
+
+    <div class="heart-meter">
+
+        <div class="meter-text">
+
+            <span>
+                Hati Kamu
+            </span>
+
+
+            <span>
+                75%
+            </span>
+
+        </div>
+
+
+        <div class="meter">
+
+            <div class="meter-fill meter75"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="letter">
+
+
+        <div class="letter-scroll">
+
+
+            <p>
+                akuu sadarr sayangg,
+                mungkin akuu sering bangett nyakitin hati mungil kamuu,
+                sering bikin kamuu kecewa sama akuu,
+                dan aku ga bakalan membenarkan hal yang aku lakukan
+                semua sama kamuu,
+                dan aku tau mungkin sakit banget di kamu..
+            </p>
+
+
+
+            <p>
+                tapi di balik ituu,
+                kalo boleh jujur aku sayang banget ama kamu....
+                aku gamauu kamu pergi dari aku dan begitu juga sebaliknya,
+                akuu gamau pergi dari kamuu...
+            </p>
+
+
+
+            <p>
+                akuu ga janjii bakal yang langsung sempurna,
+                tapi akuu janji ama kamuu bakal belajar menjadi
+                yang terbaik buat kamu.
+                belajar buat tidak melakukan kesalahan ama kamu,
+                dan belajar menjadi tempat terbaik buat kamu nantinya.
+            </p>
+
+
+
+            <p>
+                untuk ituu,
+                akuu mauu ngomong ama kamu tentang perasaan akuu..
+            </p>
+
+
+        </div>
+
+
+
+        <button class="next">
+            Ketuk ini sayangg 🤍
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+PAGE 8
+QUESTION
+================================================== -->
+
+<section class="page" id="page8">
+
+
+    <!-- =========================
+    HEART METER
+    ========================= -->
+
+    <div class="heart-meter">
+
+        <div class="meter-text">
+
+            <span>
+                Hati Kamu
+            </span>
+
+
+            <span>
+                100%
+            </span>
+
+        </div>
+
+
+        <div class="meter">
+
+            <div class="meter-fill meter100"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+    IMAGE
+    ========================= -->
+
+    <img
+        src="icon4.png"
+        class="lotso happy"
+        alt="Lotso"
+    >
+
+
+
+    <!-- =========================
+    QUESTION
+    ========================= -->
+
+    <div id="questionContent">
+
+        <p>
+         Will you be my girlfriend?
+        </p>
+
+
+
+        <!-- =========================
+        YES / NO
+        ========================= -->
+
+        <div
+            class="answer-box"
+            id="questionBox"
+        >
+
+
+            <button
+                type="button"
+                class="answer-btn"
+                onclick="chooseAnswer('YES 💗')"
+            >
+
+                YES 💗
+
+            </button>
+
+
+
+            <button
+                type="button"
+                class="answer-btn"
+                onclick="chooseAnswer('NO 🥺')"
+            >
+
+                NO 🥺
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+    MESSAGE BOX
+    ================================================== -->
+
+    <div
+        id="messageBox"
+        style="display:none;"
+    >
+
+
+        <p>
+            Kalau ada sesuatu yang mau kamu sampaikan,
+            tulis di sini yaa...
+        </p>
+
+
+
+        <!-- =========================
+        SELECTED ANSWER
+        ========================= -->
+
+        <div
+            id="selectedAnswerDisplay"
+            class="selected-answer"
+        ></div>
+
+
+
+        <!-- =========================
+        MESSAGE
+        ========================= -->
+
+        <textarea
+            id="message"
+            placeholder="Tulis pesan kamu untuk aku... ❤️"
+        ></textarea>
+
+
+
+        <!-- =========================
+        SEND BUTTON
+        ========================= -->
+
+        <button
+            type="button"
+            id="sendAnswerBtn"
+            onclick="sendAnswer()"
+        >
+
+            Kirim Jawaban 💌
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+    SUCCESS
+    ================================================== -->
+
+    <div
+        id="answerSuccess"
+        style="display:none;"
+
+        <p>
+            Makasih yaa sudah mau jujur sama aku.
+            Aku bakal menghargai apa pun jawabanmu. 🥺❤️
+        </p>
+
+
+    </div>
+
+
+
+</section>
+
+
+
+<!-- ==================================================
+HIDDEN IFRAME
+================================================== -->
+
+<iframe
+    name="hiddenFrame"
+    id="hiddenFrame"
+    style="display:none;"
+></iframe>
+
+
+
+<!-- ==================================================
+JAVASCRIPT
+================================================== -->
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
