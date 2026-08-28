@@ -12,21 +12,29 @@ const GOOGLE_SCRIPT_URL =
 
 const pages = document.querySelectorAll(".page");
 
-const startBtn = document.getElementById("startBtn");
+const startBtn =
+    document.getElementById("startBtn");
 
-const envelope = document.getElementById("envelope");
+const envelope =
+    document.getElementById("envelope");
 
-const restartBtn = document.getElementById("restartBtn");
+const restartBtn =
+    document.getElementById("restartBtn");
 
-const bgm = document.getElementById("bgm");
+const bgm =
+    document.getElementById("bgm");
 
-const hugBtn = document.getElementById("hugBtn");
+const hugBtn =
+    document.getElementById("hugBtn");
 
-const meterFill = document.getElementById("meterFill");
+const meterFill =
+    document.getElementById("meterFill");
 
-const meterValue = document.getElementById("meterValue");
+const meterValue =
+    document.getElementById("meterValue");
 
-const message = document.getElementById("message");
+const message =
+    document.getElementById("message");
 
 const sendAnswerBtn =
     document.getElementById("sendAnswerBtn");
@@ -35,8 +43,6 @@ const sendAnswerBtn =
 /* ==================================================
    VARIABLE
 ================================================== */
-
-let currentPage = 1;
 
 let selectedAnswer = "";
 
@@ -54,7 +60,9 @@ function showPage(id) {
     });
 
 
-    const target = document.getElementById(id);
+    const target =
+        document.getElementById(id);
+
 
     if (target) {
 
@@ -67,17 +75,35 @@ function showPage(id) {
 
 /* ==================================================
    MUSIC
+   MUSIK DIMULAI SAAT BUKA SURAT
 ================================================== */
 
-document.body.addEventListener("click", () => {
+function startMusic() {
 
-    if (bgm) {
-
-        bgm.play().catch(() => {});
-
+    if (!bgm) {
+        return;
     }
 
-}, { once: true });
+
+    bgm.volume = 0.7;
+
+
+    bgm.play()
+        .then(() => {
+
+            console.log("Musik berhasil diputar");
+
+        })
+        .catch(error => {
+
+            console.log(
+                "Musik tidak bisa diputar:",
+                error
+            );
+
+        });
+
+}
 
 
 /* ==================================================
@@ -87,6 +113,14 @@ document.body.addEventListener("click", () => {
 if (startBtn) {
 
     startBtn.addEventListener("click", () => {
+
+
+        /* Nyalakan musik */
+
+        startMusic();
+
+
+        /* Pindah halaman */
 
         showPage("page2");
 
@@ -103,8 +137,13 @@ if (envelope) {
 
     envelope.addEventListener("click", () => {
 
+
+        /* Animasi amplop */
+
         envelope.classList.add("open");
 
+
+        /* Meter */
 
         if (meterFill) {
 
@@ -120,6 +159,8 @@ if (envelope) {
         }
 
 
+        /* Pindah ke Page 3 */
+
         setTimeout(() => {
 
             showPage("page3");
@@ -132,19 +173,22 @@ if (envelope) {
 
 
 /* ==================================================
-   PAGE 3 → PAGE 4 → PAGE 5 → PAGE 8
+   PAGE 3 → PAGE 4
 ================================================== */
 
 const nextBtns =
     document.querySelectorAll(".next");
 
 
-nextBtns.forEach((btn, index) => {
+nextBtns.forEach((button, index) => {
 
-    btn.addEventListener("click", () => {
+    button.addEventListener("click", () => {
 
 
-        /* PAGE 3 */
+        /* ==========================================
+           TOMBOL NEXT PERTAMA
+           PAGE 3 → PAGE 4
+        ========================================== */
 
         if (index === 0) {
 
@@ -155,7 +199,10 @@ nextBtns.forEach((btn, index) => {
         }
 
 
-        /* PAGE 4 */
+        /* ==========================================
+           TOMBOL NEXT KEDUA
+           PAGE 4 → PAGE 5
+        ========================================== */
 
         if (index === 1) {
 
@@ -166,7 +213,10 @@ nextBtns.forEach((btn, index) => {
         }
 
 
-        /* PAGE 5 → PAGE 8 */
+        /* ==========================================
+           TOMBOL NEXT KETIGA
+           PAGE 5 → PAGE 8
+        ========================================== */
 
         if (index === 2) {
 
@@ -182,7 +232,7 @@ nextBtns.forEach((btn, index) => {
 
 
 /* ==================================================
-   PILIH JAWABAN YES / NO
+   PILIHAN YES / NO
 ================================================== */
 
 function chooseAnswer(answer) {
@@ -190,37 +240,53 @@ function chooseAnswer(answer) {
     selectedAnswer = answer;
 
 
-    console.log("Jawaban dipilih:", selectedAnswer);
+    console.log(
+        "Jawaban dipilih:",
+        selectedAnswer
+    );
 
 
-    /* Sembunyikan pertanyaan */
+    /* ==========================================
+       SEMBUNYIKAN QUESTION
+    ========================================== */
 
     const questionContent =
         document.getElementById("questionContent");
 
+
     if (questionContent) {
 
-        questionContent.style.display = "none";
+        questionContent.style.display =
+            "none";
 
     }
 
 
-    /* Tampilkan message box */
+    /* ==========================================
+       TAMPILKAN MESSAGE BOX
+    ========================================== */
 
     const messageBox =
         document.getElementById("messageBox");
 
+
     if (messageBox) {
 
-        messageBox.style.display = "block";
+        messageBox.style.display =
+            "block";
 
     }
 
 
-    /* Tampilkan jawaban */
+    /* ==========================================
+       TAMPILKAN JAWABAN
+    ========================================== */
 
     const selectedAnswerDisplay =
-        document.getElementById("selectedAnswerDisplay");
+        document.getElementById(
+            "selectedAnswerDisplay"
+        );
+
 
     if (selectedAnswerDisplay) {
 
@@ -233,14 +299,14 @@ function chooseAnswer(answer) {
 
 
 /* ==================================================
-   KIRIM JAWABAN
+   KIRIM JAWABAN KE GOOGLE SHEET
 ================================================== */
 
 function sendAnswer() {
 
 
     /* ==========================================
-       CEK JAWABAN
+       CEK PILIHAN
     ========================================== */
 
     if (selectedAnswer === "") {
@@ -262,25 +328,19 @@ function sendAnswer() {
         document.getElementById("message");
 
 
-    const pesan =
-        messageInput
-            ? messageInput.value.trim()
-            : "";
+    let pesan = "";
+
+
+    if (messageInput) {
+
+        pesan =
+            messageInput.value.trim();
+
+    }
 
 
     /* ==========================================
-       PESAN BOLEH KOSONG
-       ========================================== */
-
-    /*
-       Sengaja tidak diwajibkan.
-       Jadi dia tetap bisa mengirim
-       hanya YES / NO.
-    */
-
-
-    /* ==========================================
-       TOMBOL LOADING
+       MATIKAN TOMBOL SEMENTARA
     ========================================== */
 
     if (sendAnswerBtn) {
@@ -294,7 +354,7 @@ function sendAnswer() {
 
 
     /* ==========================================
-       DATA
+       BUAT DATA
     ========================================== */
 
     const formData =
@@ -314,7 +374,7 @@ function sendAnswer() {
 
 
     /* ==========================================
-       KIRIM KE GOOGLE SHEET
+       KIRIM KE GOOGLE APPS SCRIPT
     ========================================== */
 
     fetch(GOOGLE_SCRIPT_URL, {
@@ -323,14 +383,7 @@ function sendAnswer() {
 
         mode: "no-cors",
 
-        headers: {
-
-            "Content-Type":
-                "application/x-www-form-urlencoded"
-
-        },
-
-        body: formData.toString()
+        body: formData
 
     })
 
@@ -339,50 +392,56 @@ function sendAnswer() {
 
 
         console.log(
-            "Data berhasil dikirim."
+            "Jawaban sudah dikirim."
         );
 
 
-        /* ==================================
+        /* ======================================
            SEMBUNYIKAN MESSAGE BOX
-        ================================== */
+        ====================================== */
 
         const messageBox =
-            document.getElementById("messageBox");
+            document.getElementById(
+                "messageBox"
+            );
 
 
         if (messageBox) {
 
-            messageBox.style.display = "none";
+            messageBox.style.display =
+                "none";
 
         }
 
 
-        /* ==================================
+        /* ======================================
            TAMPILKAN SUCCESS
-        ================================== */
+        ====================================== */
 
         const answerSuccess =
-            document.getElementById("answerSuccess");
+            document.getElementById(
+                "answerSuccess"
+            );
 
 
         if (answerSuccess) {
 
-            answerSuccess.style.display = "block";
+            answerSuccess.style.display =
+                "block";
 
         }
 
 
-        /* ==================================
-           EFEK HATI
-        ================================== */
+        /* ======================================
+           HEART RAIN
+        ====================================== */
 
         heartRain();
 
 
-        /* ==================================
+        /* ======================================
            RESET TOMBOL
-        ================================== */
+        ====================================== */
 
         if (sendAnswerBtn) {
 
@@ -400,7 +459,7 @@ function sendAnswer() {
 
 
         console.error(
-            "Gagal mengirim:",
+            "Error:",
             error
         );
 
@@ -541,23 +600,42 @@ if (restartBtn) {
     restartBtn.addEventListener("click", () => {
 
 
-        /* RESET */
+        /* ======================================
+           RESET JAWABAN
+        ====================================== */
 
         selectedAnswer = "";
 
-        currentPage = 1;
 
+        /* ======================================
+           RESET MUSIK
+        ====================================== */
 
-        /* RESET AMPL0P */
+        if (bgm) {
 
-        if (envelope) {
+            bgm.pause();
 
-            envelope.classList.remove("open");
+            bgm.currentTime = 0;
 
         }
 
 
-        /* RESET METER */
+        /* ======================================
+           RESET AMPlOP
+        ====================================== */
+
+        if (envelope) {
+
+            envelope.classList.remove(
+                "open"
+            );
+
+        }
+
+
+        /* ======================================
+           RESET METER
+        ====================================== */
 
         if (meterFill) {
 
@@ -573,7 +651,9 @@ if (restartBtn) {
         }
 
 
-        /* RESET MESSAGE */
+        /* ======================================
+           RESET PESAN
+        ====================================== */
 
         if (message) {
 
@@ -582,10 +662,14 @@ if (restartBtn) {
         }
 
 
-        /* TAMPILKAN PERTANYAAN */
+        /* ======================================
+           TAMPILKAN QUESTION LAGI
+        ====================================== */
 
         const questionContent =
-            document.getElementById("questionContent");
+            document.getElementById(
+                "questionContent"
+            );
 
 
         if (questionContent) {
@@ -596,10 +680,14 @@ if (restartBtn) {
         }
 
 
-        /* SEMBUNYIKAN MESSAGE */
+        /* ======================================
+           SEMBUNYIKAN MESSAGE BOX
+        ====================================== */
 
         const messageBox =
-            document.getElementById("messageBox");
+            document.getElementById(
+                "messageBox"
+            );
 
 
         if (messageBox) {
@@ -610,10 +698,14 @@ if (restartBtn) {
         }
 
 
-        /* SEMBUNYIKAN SUCCESS */
+        /* ======================================
+           SEMBUNYIKAN SUCCESS
+        ====================================== */
 
         const answerSuccess =
-            document.getElementById("answerSuccess");
+            document.getElementById(
+                "answerSuccess"
+            );
 
 
         if (answerSuccess) {
@@ -624,7 +716,23 @@ if (restartBtn) {
         }
 
 
-        /* KEMBALI KE PAGE 1 */
+        /* ======================================
+           RESET TOMBOL KIRIM
+        ====================================== */
+
+        if (sendAnswerBtn) {
+
+            sendAnswerBtn.disabled = false;
+
+            sendAnswerBtn.textContent =
+                "Kirim Jawaban 💌";
+
+        }
+
+
+        /* ======================================
+           KEMBALI KE PAGE 1
+        ====================================== */
 
         showPage("page1");
 
